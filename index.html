@@ -3,414 +3,756 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AEON DOSSIER · Ц. ГЕРАКЛИТ</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=PT+Serif:ital,wght@0,400;0,700&display=swap" rel="stylesheet">
+<title>AEON ARCHIVE // RINN LOEFALTER</title>
+
 <style>
-  :root {
-    --paper-bg: #f4f1ea;
-    --paper-dark: #e8e4db;
-    --ink-black: #1a1a1a;
-    --ink-gray: #4a4a4a;
-    --stamp-red: #8b2a2a;
-    --border-color: #333;
-  }
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=Oswald:wght@400;500;600;700&display=swap');
 
-  * { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+    --bg: #171719;
+    --paper: #e6e0d2;
+    --paper-dark: #d5cebf;
+    --ink: #242323;
+    --red: #a63835;
+    --gray: #77736c;
+}
 
-  body {
-    background-color: #2c2c2c; /* Темный фон вокруг листа */
-    font-family: 'Courier Prime', monospace;
-    color: var(--ink-black);
-    padding: 40px 20px;
-    display: flex;
-    justify-content: center;
-    font-size: 14px;
-    line-height: 1.5;
-  }
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
 
-  /* Лист бумаги */
-  .document {
-    background-color: var(--paper-bg);
-    width: 100%;
-    max-width: 850px;
-    padding: 50px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+body {
+    background: var(--bg);
+    color: var(--paper);
+    font-family: 'IBM Plex Mono', monospace;
+    padding: 30px 12px;
+    line-height: 1.7;
+}
+
+.document {
+    max-width: 1050px;
+    margin: auto;
+    background: var(--paper);
+    color: var(--ink);
+    padding: 45px;
     position: relative;
-    background-image: 
-      radial-gradient(#0000000a 1px, transparent 1px),
-      radial-gradient(#0000000a 1px, transparent 1px);
-    background-size: 20px 20px;
-    background-position: 0 0, 10px 10px;
-  }
+    box-shadow: 0 15px 70px #000;
+}
 
-  /* Штампы */
-  .stamp {
+.document:before {
+    content: "";
     position: absolute;
-    border: 3px solid var(--stamp-red);
-    color: var(--stamp-red);
-    font-family: 'PT Serif', serif;
-    font-weight: bold;
-    font-size: 24px;
-    padding: 5px 15px;
-    text-transform: uppercase;
-    letter-spacing: 3px;
-    transform: rotate(-12deg);
-    opacity: 0.8;
-    z-index: 10;
+    inset: 12px;
+    border: 1px solid #7773;
     pointer-events: none;
-  }
-  .stamp-top-right { top: 40px; right: 40px; }
-  .stamp-middle { top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(-15deg); font-size: 40px; opacity: 0.4; border-width: 5px; }
+}
 
-  /* Шапка документа */
-  .header {
+.header {
     display: flex;
     justify-content: space-between;
-    align-items: flex-end;
-    border-bottom: 2px solid var(--ink-black);
-    padding-bottom: 10px;
-    margin-bottom: 30px;
-  }
-  .header-logo {
-    font-family: 'PT Serif', serif;
-    font-weight: bold;
-    font-size: 28px;
-    letter-spacing: 2px;
-  }
-  .header-info {
+    gap: 20px;
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 15px;
+}
+
+.logo {
+    font: 700 22px 'Oswald', sans-serif;
+    letter-spacing: 3px;
+}
+
+.header-info {
     text-align: right;
+    font-size: 10px;
+    color: var(--gray);
+}
+
+.stamp {
+    display: inline-block;
+    border: 2px solid var(--red);
+    color: var(--red);
+    padding: 4px 10px;
+    transform: rotate(-5deg);
+    font-weight: bold;
+    margin-top: 8px;
+}
+
+.hero {
+    display: grid;
+    grid-template-columns: 1.3fr .7fr;
+    gap: 25px;
+    margin: 35px 0;
+}
+
+h1 {
+    font: 700 65px/1 'Oswald', sans-serif;
+    text-transform: uppercase;
+    margin: 15px 0;
+}
+
+h2 {
+    font: 600 23px 'Oswald', sans-serif;
+    text-transform: uppercase;
+    border-bottom: 1px solid #777;
+    padding-bottom: 7px;
+    margin: 25px 0 15px;
+}
+
+h3 {
+    color: var(--red);
+    font-size: 13px;
+    margin: 20px 0 8px;
+    text-transform: uppercase;
+}
+
+.kicker {
+    color: var(--red);
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: bold;
+}
+
+.subtitle {
+    font-family: Georgia, serif;
+    font-style: italic;
+    color: var(--gray);
+}
+
+.portrait {
+    width: 100%;
+    min-height: 280px;
+    background: #aaa;
+    border: 1px solid #777;
+    overflow: hidden;
+}
+
+.portrait img {
+    width: 100%;
+    height: 100%;
+    min-height: 280px;
+    object-fit: cover;
+    filter: grayscale(100%);
+}
+
+.hero-note {
+    border-left: 3px solid var(--red);
+    padding: 10px 15px;
+    margin-top: 25px;
     font-size: 12px;
-    color: var(--ink-gray);
-  }
+}
 
-  /* Заголовки */
-  h1 {
-    font-family: 'PT Serif', serif;
-    font-size: 24px;
-    text-transform: uppercase;
-    text-align: center;
-    margin-bottom: 20px;
-    letter-spacing: 2px;
-  }
-  h2 {
-    font-family: 'PT Serif', serif;
-    font-size: 18px;
-    text-transform: uppercase;
-    border-bottom: 1px solid var(--border-color);
-    margin: 30px 0 15px 0;
-    padding-bottom: 5px;
-  }
+.tabs {
+    display: flex;
+    flex-wrap: wrap;
+    border-bottom: 2px solid var(--ink);
+    gap: 4px;
+    margin-bottom: 25px;
+}
 
-  /* Таблицы */
-  table {
+.tab {
+    padding: 10px 15px;
+    border: 1px solid #888;
+    border-bottom: none;
+    background: var(--paper-dark);
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: bold;
+    font-size: 11px;
+}
+
+.tab:hover {
+    background: #c5bdaf;
+}
+
+.tab.active {
+    background: var(--ink);
+    color: var(--paper);
+}
+
+.panel {
+    display: none;
+}
+
+.panel.active {
+    display: block;
+    animation: fade .3s;
+}
+
+@keyframes fade {
+    from {opacity: 0; transform: translateY(5px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+p {
+    font-size: 12px;
+    text-align: justify;
+    margin-bottom: 12px;
+}
+
+table {
     width: 100%;
     border-collapse: collapse;
-    margin-bottom: 20px;
-    font-size: 13px;
-  }
-  th, td {
-    border: 1px solid var(--border-color);
-    padding: 8px 12px;
+    margin: 15px 0 25px;
+    font-size: 11px;
+}
+
+td, th {
+    border: 1px solid #999;
+    padding: 9px;
     text-align: left;
-    vertical-align: top;
-  }
-  th {
-    background-color: var(--paper-dark);
+}
+
+th {
+    background: var(--paper-dark);
+}
+
+.label {
+    width: 30%;
     font-weight: bold;
+    background: #ded8cb;
     text-transform: uppercase;
-    font-size: 12px;
-  }
-  .td-label {
+    font-size: 10px;
+}
+
+.red {
+    color: var(--red);
     font-weight: bold;
-    width: 35%;
-    background-color: rgba(0,0,0,0.02);
-  }
+}
 
-  /* Текстовые блоки */
-  .text-content {
-    margin-bottom: 20px;
-    text-align: justify;
-  }
-  .text-content p { margin-bottom: 10px; }
-
-  /* Красные пометки */
-  .danger-text { color: var(--stamp-red); font-weight: bold; }
-
-  /* Схема тела */
-  .body-diagram {
-    display: flex;
-    justify-content: center;
-    gap: 40px;
+.quote {
+    background: #d9d2c5;
+    border-left: 3px solid var(--red);
+    padding: 15px;
     margin: 20px 0;
-    padding: 20px;
-    border: 1px dashed var(--ink-gray);
-  }
-  .body-diagram svg {
-    height: 200px;
-    fill: none;
-    stroke: var(--ink-black);
-    stroke-width: 1.5;
-  }
-  .marker { fill: var(--stamp-red); stroke: none; font-family: sans-serif; font-weight: bold; font-size: 14px; }
+    font: italic 15px Georgia, serif;
+}
 
-  /* Подписи */
-  .signatures {
+.timeline {
+    border-left: 1px solid #999;
+    margin: 20px 0 20px 8px;
+    padding-left: 22px;
+}
+
+.event {
+    margin-bottom: 25px;
+    position: relative;
+}
+
+.event:before {
+    content: "";
+    position: absolute;
+    left: -28px;
+    top: 7px;
+    width: 9px;
+    height: 9px;
+    background: var(--red);
+    border-radius: 50%;
+}
+
+.event b {
+    font: 600 17px 'Oswald', sans-serif;
+    display: block;
+    margin-bottom: 7px;
+}
+
+.date {
+    color: var(--red);
+    font-size: 10px;
+}
+
+.status {
+    border: 2px solid var(--red);
+    color: var(--red);
+    padding: 17px;
+    margin-top: 25px;
+    text-align: center;
+}
+
+.status strong {
+    font: 700 22px 'Oswald', sans-serif;
+}
+
+.footer {
+    border-top: 1px solid #888;
+    margin-top: 40px;
+    padding-top: 12px;
     display: flex;
     justify-content: space-between;
-    margin-top: 40px;
-    padding-top: 20px;
-    border-top: 1px solid var(--border-color);
-    font-size: 13px;
-  }
-  .sig-block { display: flex; flex-direction: column; gap: 10px; width: 45%; }
-  .sig-line { border-bottom: 1px solid var(--ink-black); height: 20px; width: 80%; }
+    gap: 10px;
+    font-size: 9px;
+    color: var(--gray);
+}
 
-  /* Навигация (Табы) */
-  .tabs {
-    display: flex;
-    gap: 5px;
-    margin-bottom: 20px;
-    border-bottom: 2px solid var(--ink-black);
-  }
-  .tab-btn {
-    background: var(--paper-dark);
-    border: 1px solid var(--border-color);
-    border-bottom: none;
-    padding: 8px 20px;
-    font-family: 'Courier Prime', monospace;
-    font-size: 14px;
-    font-weight: bold;
-    cursor: pointer;
-    text-transform: uppercase;
-    color: var(--ink-gray);
-    transition: all 0.2s;
-  }
-  .tab-btn:hover { background: #ded9d0; color: var(--ink-black); }
-  .tab-btn.active {
-    background: var(--paper-bg);
-    color: var(--ink-black);
-    border-bottom: 2px solid var(--paper-bg);
-    margin-bottom: -2px;
-  }
-
-  .tab-content { display: none; }
-  .tab-content.active { display: block; }
-
-  /* Списки */
-  ul { margin-left: 20px; margin-bottom: 15px; }
-
-  /* Адаптивность */
-  @media (max-width: 600px) {
-    body { padding: 10px; }
-    .document { padding: 20px; }
-    .header { flex-direction: column; align-items: flex-start; gap: 10px; }
+@media(max-width:700px) {
+    .document { padding: 25px; }
+    .hero { grid-template-columns: 1fr; }
+    h1 { font-size: 48px; }
+    .header { flex-direction: column; }
     .header-info { text-align: left; }
-    .stamp-top-right { top: 10px; right: 10px; font-size: 16px; }
-    .signatures { flex-direction: column; gap: 20px; }
-    .sig-block { width: 100%; }
-  }
+    .tabs { display: grid; grid-template-columns: 1fr 1fr; }
+    .tab { padding: 10px 5px; }
+    .footer { flex-direction: column; }
+}
 </style>
 </head>
+
 <body>
 
-<div class="document">
-  
-  <!-- Штампы -->
-  <div class="stamp stamp-top-right">ОСУЖДЕНА</div>
-  <div class="stamp stamp-middle">AEON // АРХИВ</div>
+<main class="document">
 
-  <!-- Шапка -->
-  <div class="header">
-    <div class="header-logo">AEON ARCHIV</div>
+<header class="header">
+    <div class="logo">
+        AEON ARCHIVE
+        <div style="font-size:10px;font-weight:400">
+            ВНУТРЕННИЙ АРХИВ // ДОСЬЕ ПЕРСОНАЛА
+        </div>
+    </div>
+
     <div class="header-info">
-      <div>ФОРМА: DOS-427-HV-2157-027</div>
-      <div>ДОКУМЕНТ: ДЛЯ СЛУЖЕБНОГО ПОЛЬЗОВАНИЯ</div>
+        ЛИЧНОЕ ДЕЛО: RL-2134-05<br>
+        ОБЪЕКТ «ЭРЕС»<br>
+        <span class="stamp">ПРОПАЛА БЕЗ ВЕСТИ</span>
     </div>
-  </div>
+</header>
 
-  <h1>ДОСЬЕ ШТРАФНОЙ ЕДИНИЦЫ</h1>
+<section class="hero">
 
-  <!-- Навигация -->
-  <div class="tabs">
-    <button class="tab-btn active" data-tab="t1">Личное дело</button>
-    <button class="tab-btn" data-tab="t2">Медкарта</button>
-    <button class="tab-btn" data-tab="t3">Отношения / Улики</button>
-  </div>
-
-  <!-- ================= TAB 1 ================= -->
-  <div id="t1" class="tab-content active">
-    
-    <h2>Личные данные</h2>
-    <table>
-      <tr><td class="td-label">ФАМИЛИЯ:</td><td>ГЕРАКЛИТ</td></tr>
-      <tr><td class="td-label">ИМЯ:</td><td>ЦИРЦЕЯ</td></tr>
-      <tr><td class="td-label">ДАТА РОЖДЕНИЯ:</td><td>18.12.2134</td></tr>
-      <tr><td class="td-label">МЕСТО РОЖДЕНИЯ:</td><td>ВИНЕТА</td></tr>
-      <tr><td class="td-label">РОСТ / ВЕС:</td><td>180 СМ · 74 КГ</td></tr>
-      <tr><td class="td-label">ПОЛ:</td><td>ЖЕНСКИЙ</td></tr>
-      <tr><td class="td-label">ФРАКЦИЯ:</td><td>НАЦИЯ</td></tr>
-      <tr><td class="td-label">ОБОЛОЧКА:</td><td>ГЕШТАЛЬТ</td></tr>
-      <tr><td class="td-label">СТАТУС:</td><td class="danger-text">ОСУЖДЕНА · ШТРАФНИК</td></tr>
-      <tr><td class="td-label">МЕСТО СОДЕРЖАНИЯ:</td><td>ШТРАФНОЙ БАТАЛЬОН · ПОЯС АСТЕР</td></tr>
-    </table>
-
-    <h2>Основание для осуждения</h2>
-    <div class="text-content">
-      <p>Военный суд признал субъекта виновным в <strong>халатности при исполнении рабочих обязанностей</strong> и промедлении при обслуживании. В ходе полевых испытаний нового оружия (репульсора) произошёл сбой, повлекший повреждение изоляции, возгорание и неконтролируемый выстрел. В результате инцидента был нанесён ущерб воздушной технике.</p>
-      <p>Приговор: перевод в штрафной персонал с завершением военной карьеры.</p>
+<div>
+    <div class="kicker">
+        GESTALT PERSONNEL FILE // 05.12.2134
     </div>
 
-    <h2>Биография</h2>
-    <div class="text-content">
-      <p>Цирцея являлась уроженкой Винеты, в закат имперского могущества. Родившись, ее забрали из семьи и хотели использовать в качестве инструмента подношений в храм одного из забытых божеств. Цирце не помнила ничего из этого храма, не обычаев, не молитв. Во время Революции она сбежала из церкви в юном возрасте, перебралась на оккупированную территорию Нации и присоединилась к силам восстания.</p>
-      <p>После прибытия на Рот-Фронт, её заселили в общежитие, где жили около 12 гештальт-беженцев. По государственной программе Цирцея была обязана получить стандартное базовое образование, а затем специализированное. Окончила инженерную высшую школу имени Маннергейма.</p>
-      <p>Служила в 118-м отдельном противотанковом артиллерийском дивизионе. После инцидента на полигоне была осуждена и направлена в штрафной батальон.</p>
-    </div>
-  </div>
+    <h1>Ринн<br>Лоефальтер</h1>
 
-  <!-- ================= TAB 2 ================= -->
-  <div id="t2" class="tab-content">
-    <h2>Медицинская карточка</h2>
-    
-    <table>
-      <tr>
-        <td class="td-label">ФИЗИЧЕСКОЕ СОСТОЯНИЕ:</td>
-        <td>Удовлетворительное. Изменение показателей стабильно.</td>
-      </tr>
-      <tr>
-        <td class="td-label">ПСИХИЧЕСКОЕ СОСТОЯНИЕ:</td>
-        <td>Субклинический ОКР. Повышенная эмоциональная устойчивость.</td>
-      </tr>
-      <tr>
-        <td class="td-label">ГРУППА КРОВИ:</td>
-        <td>Первая отрицательная (I Rh-)</td>
-      </tr>
-    </table>
-
-    <h2>Диагностические показатели</h2>
-    <table>
-      <tr><td>АРТЕРИАЛЬНОЕ ДАВЛЕНИЕ</td><td>122/81 мм рт. ст.</td></tr>
-      <tr><td>ЧАСТОТА ПУЛЬСА</td><td>62 уд/мин</td></tr>
-      <tr><td>ТЕМПЕРАТУРА ТЕЛА</td><td>36.7 °C</td></tr>
-      <tr><td>ЧАСТОТА ДЫХАНИЯ</td><td>14 /мин</td></tr>
-      <tr><td>НАСЫЩЕНИЕ КИСЛОРОДОМ</td><td>98 %</td></tr>
-    </table>
-
-    <h2>Медицинский осмотр (Схема)</h2>
-    <div class="body-diagram">
-      <!-- Упрощенная SVG схема тела -->
-      <svg viewBox="0 0 100 250">
-        <circle cx="50" cy="20" r="15" />
-        <line x1="50" y1="35" x2="50" y2="120" />
-        <line x1="50" y1="50" x2="20" y2="90" />
-        <line x1="50" y1="50" x2="80" y2="90" />
-        <line x1="50" y1="120" x2="30" y2="200" />
-        <line x1="50" y1="120" x2="70" y2="200" />
-        
-        <!-- Метки -->
-        <text x="15" y="60" class="marker">X</text> <!-- Шрам на руке -->
-        <text x="75" y="60" class="marker">X</text> <!-- Шрам на руке -->
-        <text x="25" y="140" class="marker">O</text> <!-- Протез / Особое -->
-      </svg>
-      <svg viewBox="0 0 100 250">
-        <circle cx="50" cy="20" r="15" />
-        <line x1="50" y1="35" x2="50" y2="120" />
-        <line x1="50" y1="50" x2="20" y2="90" />
-        <line x1="50" y1="50" x2="80" y2="90" />
-        <line x1="50" y1="120" x2="30" y2="200" />
-        <line x1="50" y1="120" x2="70" y2="200" />
-        
-        <!-- Метки -->
-        <text x="75" y="150" class="marker">X</text> <!-- Шрам на ноге -->
-      </svg>
-    </div>
-    <div style="font-size: 12px; text-align: center; margin-bottom: 20px;">
-      ОБОЗНАЧЕНИЯ: ☐ - НОРМА | X - ШРАМ | O - ОСОБОЕ
+    <div class="subtitle">
+        «Выживание — единственное обещание,
+        которое имеет смысл»
     </div>
 
-    <h2>Примечания медперсонала</h2>
-    <div class="text-content">
-      <p>Контакт формально доступен. Отмечается настороженность, избегающее поведение. Рекомендованы регулярные осмотры, контроль сна и оценка риска повторного дезертирства.</p>
+    <div class="hero-note">
+        Гештальт. Бывший военный медик Нации.
+        Последнее известное положение —
+        выжившая в карантинной зоне (зелёная).
     </div>
-
-    <div class="signatures">
-      <div class="sig-block">
-        <div>ЛЕЧАЩИЙ ВРАЧ:</div>
-        <div class="sig-line"></div>
-        <div>Д-р Максимилиан Крогер</div>
-      </div>
-      <div class="sig-block">
-        <div>ДАТА:</div>
-        <div class="sig-line"></div>
-        <div>29.07.2157</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ================= TAB 3 ================= -->
-  <div id="t3" class="tab-content">
-    <h2>Классификатор отношений (Модули «Колибри»)</h2>
-    <table>
-      <tr>
-        <th>КАТЕГОРИЯ</th>
-        <th>СТАТУС</th>
-      </tr>
-      <tr><td>Отношение к Нации Евсан</td><td><span style="color: green; font-weight: bold;">ЯРЫЙ ПАТРИОТ</span></td></tr>
-      <tr><td>Отношение к администрации</td><td>УВАЖЕНИЕ (легкий трепет перед ШТАЗИ)</td></tr>
-      <tr><td>Отношение к репликам</td><td>ПОЛОЖИТЕЛЬНОЕ (ксенофобия не выявлена)</td></tr>
-      <tr><td>Отношение к религии</td><td class="danger-text">ОТРИЦАНИЕ И НЕНАВИСТЬ</td></tr>
-      <tr><td>Отношение к труду</td><td>Желание реабилитироваться</td></tr>
-    </table>
-
-    <h2>Лист улик</h2>
-    <table>
-      <tr>
-        <th>№</th>
-        <th>ОПИСАНИЕ</th>
-        <th>МЕСТО ИЗЪЯТИЯ</th>
-        <th>ДАТА</th>
-      </tr>
-      <tr><td>E-01</td><td>Военный идентификационный жетон</td><td>Объект V-12</td><td>12.11.2157</td></tr>
-      <tr><td>E-02</td><td>Служебное удостоверение 118-го дивизиона</td><td>Объект V-12</td><td>12.11.2157</td></tr>
-      <tr><td>E-03</td><td>Знаки воинского различия (фельдфебель)</td><td>Объект V-12</td><td>12.11.2157</td></tr>
-      <tr><td>E-04</td><td>Техническая документация на репульсор</td><td>Объект V-12</td><td>12.11.2157</td></tr>
-      <tr><td>E-05</td><td>Пачка сигарет (изъято)</td><td>Объект V-12</td><td>12.11.2157</td></tr>
-    </table>
-
-    <h2>Дополнительные сведения</h2>
-    <div class="text-content">
-      <p>Семья: Сирота. Выражает желание узнать о своей семье и возможность найти живых родственников.</p>
-      <p>Навыки: Механика / Инженерия, работа с протезами, работа с костюмами SAPR и MNHR, радиосвязь, готовка.</p>
-    </div>
-  </div>
-
-  <!-- Подвал -->
-  <div style="margin-top: 40px; border-top: 1px solid var(--border-color); padding-top: 10px; font-size: 11px; color: var(--ink-gray); display: flex; justify-content: space-between;">
-    <span>AEON-ARCHIV // DOS-427-HV-2157</span>
-    <span>СТР. 1 ИЗ 1</span>
-    <span>СИСТЕМА АРХИВАЦИИ v.3.2</span>
-  </div>
-
 </div>
 
+<!-- ЗАМЕНИ ССЫЛКУ НА СВОЁ ФОТО -->
+<div class="portrait">
+    <img src="https://i.imgur.com/ВАША_ССЫЛКА.jpg"
+         alt="Ринн Лоефальтер">
+</div>
+
+</section>
+
+<nav class="tabs">
+    <button class="tab active" data-tab="profile">
+        01 / Профиль
+    </button>
+    <button class="tab" data-tab="history">
+        02 / Биография
+    </button>
+    <button class="tab" data-tab="service">
+        03 / Служба
+    </button>
+    <button class="tab" data-tab="psycho">
+        04 / Психопрофиль
+    </button>
+</nav>
+
+<!-- ПРОФИЛЬ -->
+
+<section class="panel active" id="profile">
+
+<h2>Идентификационные данные</h2>
+
+<table>
+<tr>
+<td class="label">Имя</td>
+<td>Ринн Лоефальтер</td>
+<td class="label">Возраст</td>
+<td>23 года</td>
+</tr>
+
+<tr>
+<td class="label">Дата рождения</td>
+<td>05.12.2134</td>
+<td class="label">Тип</td>
+<td>Гештальт</td>
+</tr>
+
+<tr>
+<td class="label">Происхождение</td>
+<td>Ротфронт</td>
+<td class="label">Статус</td>
+<td class="red">Пропавшая без вести</td>
+</tr>
+
+<tr>
+<td class="label">Положение</td>
+<td colspan="3">
+Выжившая в карантинной зоне (зелёная)
+</td>
+</tr>
+
+<tr>
+<td class="label">Служба</td>
+<td colspan="3">
+Военный медик. Контракт на шесть лет.
+</td>
+</tr>
+</table>
+
+<h2>Внешность</h2>
+
+<p>
+Ринн — молодая девушка ростом около 178 сантиметров,
+обладающая преимущественно восточноевропейской
+внешностью с характерными славянскими чертами.
+Её телосложение подтянутое и физически развитое,
+с хорошо выраженным мышечным рельефом.
+</p>
+
+<p>
+Кожа светлая, лицо с мягкими чертами.
+Изумрудные глаза выделяются на фоне аккуратных
+бровей и длинных ресниц. На лице нет заметных
+шрамов или увечий.
+</p>
+
+<p>
+Волосы тёмные, практически чёрные.
+Чёлка имеет неровную длину: отдельные пряди
+спадают до уровня подбородка, обрамляя лицо.
+Основная масса волос собрана в небольшой низкий хвост.
+</p>
+
+<p>
+В одежде Ринн отдаёт предпочтение военной униформе
+образца Нации. Некоторые элементы и лямки перекрашены,
+опознавательные знаки отсутствуют.
+Единственное украшение — небольшая пластиковая
+эмблема с изображением морды вороны.
+</p>
+
+<h2>Краткая характеристика</h2>
+
+<p>
+На первый взгляд Ринн производит впечатление мягкого,
+дружелюбного и обаятельного человека. Она общительна,
+жизнерадостна, озорна и временами немного кокетлива.
+</p>
+
+<p>
+За приветливой оболочкой скрывается холодный,
+расчётливый и прагматичный гештальт.
+Дружелюбие во многом стало для неё выработанной маской,
+позволяющей скрывать истинные намерения.
+</p>
+
+</section>
+
+<!-- БИОГРАФИЯ -->
+
+<section class="panel" id="history">
+
+<h2>Биографическая справка</h2>
+
+<div class="timeline">
+
+<div class="event">
+<div class="date">РАННИЕ ГОДЫ // РОТФРОНТ</div>
+<b>Детство и сиротство</b>
+
+<p>
+Ринн родилась на суровом Ротфронте ещё до революции.
+Рано столкнувшись с горечью сиротства, она оказалась
+в чужой семье, причины приёма в которую ей так и
+не стали известны.
+</p>
+
+<p>
+Вместо родительской заботы её ждали побои за малейшую
+провинность, постоянные упрёки и непосильный домашний труд.
+Её воспринимали скорее как дополнительную рабочую силу,
+нежели как члена семьи.
+</p>
+
+<p>
+После революции приёмные родители передали девочку
+в одно из учебных заведений новообразованного государства.
+</p>
+</div>
+
+<div class="event">
+<div class="date">ШКОЛЬНЫЕ ГОДЫ</div>
+<b>Образование</b>
+
+<p>
+В школьные годы Ринн обнаружила способности к точным
+и естественным наукам. Особенно легко ей давались
+биология и химия.
+</p>
+
+<p>
+Именно тогда она окончательно освоила искусство
+притворства. Когда от неё требовали рассуждать
+о коллективизме и общественном благе, Ринн научилась
+изображать искреннюю заинтересованность.
+</p>
+</div>
+
+<div class="event">
+<div class="date">ПОСЛЕ ОКОНЧАНИЯ ШКОЛЫ</div>
+<b>Медицинское училище</b>
+
+<p>
+Ринн поступила в медицинское училище.
+Она совершенствовала практические навыки:
+отрабатывала ушивание ран, работу с иглой,
+основы санитарии, реанимацию и применение
+дефибриллятора.
+</p>
+
+<p>
+Также изучала трансфузии, обработку переломов,
+лечение ожогов и ампутации конечностей у гештальтов.
+</p>
+</div>
+
+<div class="event">
+<div class="date">ТРЕТИЙ КУРС</div>
+<b>Контракт и объект «Эрес»</b>
+
+<p>
+На третьем курсе Ринн заключила контракт
+на шесть лет военной службы в качестве медика.
+Предложение обещало жильё на Ротфронте,
+стабильное обеспечение и возможность
+построить офицерскую карьеру.
+</p>
+
+<p>
+Однако в результате логистической ошибки
+Ринн направили на объект «Эрес».
+</p>
+</div>
+
+</div>
+</section>
+
+<!-- СЛУЖБА -->
+
+<section class="panel" id="service">
+
+<h2>Профессиональные навыки</h2>
+
+<table>
+<tr>
+<td class="label">Медицина</td>
+<td>
+Первая помощь, обработка ран и ожогов,
+реанимация, дефибриллятор, трансфузии,
+обработка переломов, фармацевтика и санитария.
+</td>
+</tr>
+
+<tr>
+<td class="label">Практический опыт</td>
+<td>
+Работа с тренажёрами, манекенами и гештальтами.
+Изучение ампутаций конечностей и их замены у реплик.
+</td>
+</tr>
+
+<tr>
+<td class="label">Военная подготовка</td>
+<td>
+Базовые навыки стрельбы, обращения со штатным
+вооружением и рукопашного боя.
+</td>
+</tr>
+</table>
+
+<h2>Дисциплинарная характеристика</h2>
+
+<p>
+За время службы Ринн проявила себя с неблагоприятной
+стороны: многочисленные нарушения дисциплины,
+пренебрежение приказами и своеобразное отношение
+к воинскому долгу привели к её зачислению в штрафную роту.
+</p>
+
+<p>
+В составе штрафного подразделения Ринн направили
+в карантинную зону под надзором группы.
+Во время выхода она двигалась впереди остальных,
+фактически выполняя роль живого щита.
+</p>
+
+<h2>Инцидент в карантинной зоне</h2>
+
+<p>
+Во время одного из рейдов группа столкнулась
+с отрядом искажённых. Столкновение оказалось крайне
+тяжёлым, большая часть подразделения погибла.
+Оставшиеся в живых получили критические повреждения.
+</p>
+
+<p>
+Ринн первоначально собиралась оказать пострадавшим
+первую помощь. Однако, оценив их состояние,
+она поняла, что спасти товарищей не получится:
+ранения оказались слишком тяжёлыми,
+а запас медицинских средств был ограничен.
+</p>
+
+<div class="quote">
+Вместо попыток оказать бесполезную помощь
+Ринн добила каждого из выживших контрольным выстрелом.
+</div>
+
+<p>
+Шум привлёк внимание Вороны.
+Та разобралась в произошедшем и поняла,
+что возвращение гештальтки в жилой блок
+уже невозможно.
+</p>
+
+<h2>Сделка с Вороной</h2>
+
+<p>
+Квалифицированный медик был ценным приобретением.
+Вместо немедленной расправы Ринн предложили сделку.
+Выбор был прост: смерть здесь и сейчас либо жизнь
+в обмен на службу.
+</p>
+
+<p>
+Ринн согласилась — как и прежде,
+выбрав собственное выживание.
+</p>
+
+<div class="status">
+<strong>СТАТУС: ПРОПАВШАЯ БЕЗ ВЕСТИ</strong>
+<br>
+ПОСЛЕДНЕЕ ИЗВЕСТНОЕ ПОЛОЖЕНИЕ:
+ВЫЖИВШАЯ В КАРАНТИННОЙ ЗОНЕ (ЗЕЛЁНАЯ)
+</div>
+
+</section>
+
+<!-- ПСИХОПРОФИЛЬ -->
+
+<section class="panel" id="psycho">
+
+<h2>Психологический профиль</h2>
+
+<p>
+На первый взгляд Ринн производит впечатление мягкого,
+дружелюбного и обаятельного человека.
+Она общительна, жизнерадостна, озорна и временами
+немного кокетлива. Любит шутить, поддразнивать
+окружающих и поддерживать непринуждённую атмосферу.
+</p>
+
+<p>
+Однако за приветливой оболочкой скрывается иная
+личность. Дружелюбие во многом стало для Ринн
+выработанной за долгие годы маской, позволяющей
+скрывать истинные намерения.
+</p>
+
+<p>
+За улыбками и беззаботными шутками прячется холодный,
+расчётливый и прагматичный гештальт.
+Подобно хищнику, она подмечает чужие слабости,
+привычки и особенности поведения.
+</p>
+
+<p>
+Ринн не верит в честь, бескорыстную верность
+или красивые слова об общем благе.
+Практически любое действие имеет для неё свою цену,
+а за каждым поступком стоит определённая причина
+или выгода.
+</p>
+
+<p>
+Она привыкла полагаться на себя и не стремится
+жертвовать собственным благополучием ради окружающих.
+</p>
+
+<h2>Внутренние противоречия</h2>
+
+<p>
+И всё же было бы ошибкой считать её совершенно
+лишённой человеческих чувств.
+Где-то глубоко внутри Ринн всё ещё хочет
+простого тепла, безопасности и возможности жить
+без постоянной борьбы за существование.
+</p>
+
+<div class="quote">
+Её настоящая цель — найти собственный маленький
+оазис посреди окружающего ада: место, где можно
+хотя бы ненадолго перестать притворяться,
+оглядываться через плечо и ждать очередного удара судьбы.
+</div>
+
+<h2>Личные установки</h2>
+
+<table>
+<tr>
+<td class="label">Доверие</td>
+<td>Осторожность. Не склонна к бескорыстной верности.</td>
+</tr>
+<tr>
+<td class="label">Коллективизм</td>
+<td>Скептическое отношение.</td>
+</tr>
+<tr>
+<td class="label">Выживание</td>
+<td>Главный приоритет.</td>
+</tr>
+<tr>
+<td class="label">Главная цель</td>
+<td>Безопасность, тепло и собственное место в мире.</td>
+</tr>
+</table>
+
+</section>
+
+<footer class="footer">
+<span>AEON // ВНУТРЕННИЙ АРХИВ</span>
+<span>RL-2134-05</span>
+<span>КОПИЯ НЕ ДЛЯ РАСПРОСТРАНЕНИЯ</span>
+</footer>
+
+</main>
+
 <script>
-  // Переключение табов
-  document.querySelectorAll('.tab-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      // Убираем активный класс со всех кнопок и контента
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
-      
-      // Добавляем активный класс текущей кнопке
-      btn.classList.add('active');
-      
-      // Показываем нужный контент
-      const targetId = btn.dataset.tab;
-      document.getElementById(targetId).classList.add('active');
+const buttons = document.querySelectorAll('.tab');
+const panels = document.querySelectorAll('.panel');
+
+buttons.forEach(button => {
+    button.addEventListener('click', () => {
+
+        buttons.forEach(item =>
+            item.classList.remove('active')
+        );
+
+        panels.forEach(panel =>
+            panel.classList.remove('active')
+        );
+
+        button.classList.add('active');
+
+        document
+            .getElementById(button.dataset.tab)
+            .classList.add('active');
     });
-  });
+});
 </script>
 
 </body>
